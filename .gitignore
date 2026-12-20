@@ -1,0 +1,32 @@
+# Fichiers compilés et générés par Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Données et traces générées par les tests du TP5
+donnees/
+traces/
+
+# Fichiers d'IDE (IntelliJ IDEA, Eclipse, VS Code)
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Fichiers temporaires LaTeX (si vous compilez en local)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Fichiers système (Windows / macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
