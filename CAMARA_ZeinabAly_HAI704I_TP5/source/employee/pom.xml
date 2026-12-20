@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Service Employé REST : Spring Boot, HTTP/JSON et persistance.
+
+  Le parent spring-boot-starter-parent fixe la version de TOUTES les
+  dépendances qu'il connaît.
+  On n'écrit donc aucune version ici.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.1</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>fr.umontpellier.hai704i</groupId>
+  <artifactId>employe-rest</artifactId>
+  <version>1.0.0</version>
+  <name>Service Employé (REST, Spring Boot, JPA, H2)</name>
+
+  <properties>
+    <java.version>17</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!--
+      Spring Web MVC. Depuis Spring Boot 4, la dépendance « Spring Web » de
+      start.spring.io engendre spring-boot-starter-webmvc ;
+      pour Boot 3 on parle de spring-boot-starter-web.
+    -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+
+    <!-- Contraintes de validation (@NotBlank, @Email, @Positive...). -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!--
+      RestClient. Depuis Spring Boot 4, RestClient.Builder n'est plus
+      auto-configuré par le démarreur web, sans lequel, l'application
+      refuse de démarrer.
+    -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-restclient</artifactId>
+    </dependency>
+
+    <!-- Hibernate, Spring Data JPA, gestion des transactions. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- La base : nécessaire seulement à l'exécution. -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!--
+      Console web de H2. Depuis Spring Boot 4, elle n'est plus apportée par le
+      démarreur web (la propriété spring.h2.console.enabled ne suffit plus).
+    -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-h2console</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>employe-rest</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
